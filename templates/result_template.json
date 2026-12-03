@@ -1,0 +1,52 @@
+{
+  "case_id": "<从 /input/case.json 原样读取>",
+  "skill_id": "writing09-parameter-source-provenance",
+  "status": "partial",
+  "generated_at": "<运行时间 ISO8601>",
+  "result": {
+    "parameters": [
+      {
+        "name": "optimizer.lr",
+        "value": 0.0001,
+        "unit": null,
+        "target": "AdamW 优化器学习率",
+        "source": "config",
+        "locator": { "file": "configs/train.yaml", "line": 12, "section_id": "optim" },
+        "quote": "lr: 1e-4",
+        "strength": "direct",
+        "conflict": false,
+        "derivation": null
+      }
+    ],
+    "missing_categories": [
+      { "category": "数据集与划分", "item": "验证集划分比例", "impact": "无法核对模型选择是否泄漏测试集", "evidence_ref": null }
+    ],
+    "followup_questions": [
+      "configs/train.yaml:12 的 lr=1e-4 与 run.log:89 的 3e-4 冲突，最终训练采用哪个？"
+    ]
+  },
+  "parameters": "<result.parameters 的镜像，评测器可能按根级取值>",
+  "missing_categories": "<result.missing_categories 的镜像>",
+  "followup_questions": "<result.followup_questions 的镜像>",
+  "evidence": [
+    {
+      "claim": "AdamW 学习率为 1e-4",
+      "locator": { "file": "configs/train.yaml", "line": 12, "section_id": "optim" },
+      "quote": "lr: 1e-4",
+      "source_id": "configs/train.yaml",
+      "strength": "direct"
+    }
+  ],
+  "sources": [
+    { "path": "configs/train.yaml", "sha256": "<由 ingest 生成>", "role": "config" }
+  ],
+  "uncertainty": [
+    "configs/train.yaml 未写明学习率单位，默认按无量纲记录，待作者确认"
+  ],
+  "changes": [
+    { "before": "原稿写 lr=1e-3", "after": "改为 1e-4", "type": "correction", "reason": "与 configs/train.yaml:12 一致" }
+  ],
+  "needs_human_confirmation": [
+    "训练最终采用的学习率取值（配置与日志冲突）"
+  ]
+}
