@@ -1,0 +1,33 @@
+% Deliberately broken example: demonstrates the compile-diagnose-fix loop (illustrative).
+% Expected errors:
+%   1) \eqnarray should be align
+%   2) \sinx is undefined (should be \sin x)
+%   3) math delimiter $ is not paired
+%   4) hand-spaced unit \,\mathrm{m} should use siunitx
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm}
+\usepackage{siunitx}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\section{Demo}
+
+Kinetic and potential energy:
+\begin{eqnarray}
+  E_{\mathrm{k}} &=& \frac{1}{2} m v^{2} \label{eq:ke} \\
+  E_{\mathrm{p}} &=& m g h
+\end{eqnarray}
+
+Wrong function spacing: $\sinx = 0.5$, should be $\sin x = 0.5$.
+
+Unpaired math delimiter: $E = mc^2 with no closing.
+
+Length $3.0\,\mathrm{m}$ should be \qty{3.0}{\metre}.
+
+\begin{theorem}\label{eq:ke}
+  Theorem label should not reuse an equation label.
+\end{theorem}
+
+\end{document}

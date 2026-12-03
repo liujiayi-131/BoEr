@@ -1,0 +1,29 @@
+% Fixed version of broken.tex (illustrative, not a formal case).
+% Fixes: eqnarray -> align; \sinx -> \sin x; pair the $; hand unit -> \qty; theorem label -> thm:.
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm}
+\usepackage{siunitx}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\section{Demo}
+
+Kinetic and potential energy:
+\begin{align}
+  E_{\mathrm{k}} &= \frac{1}{2} m v^{2} \label{eq:ke} \\
+  E_{\mathrm{p}} &= m g h \label{eq:pe}
+\end{align}
+
+Correct function spacing: $\sin x = 0.5$.
+
+Paired math delimiter: $E = mc^{2}$ is closed.
+
+Length \qty{3.0}{\metre} now uses siunitx.
+
+\begin{theorem}\label{thm:energy}
+  Theorem label is now distinct from equation labels.
+\end{theorem}
+
+\end{document}

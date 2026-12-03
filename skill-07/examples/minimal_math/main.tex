@@ -1,0 +1,62 @@
+% Minimal example: recommended math-formula patterns (illustrative, not a formal case).
+% Compile: latexmk -pdf main.tex  or  python3 ../../scripts/compile_latex.py --dir . --main main.tex
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{siunitx}
+\usepackage[colorlinks=true]{hyperref}
+\usepackage{cleveref} % load last
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\section{Energy conservation}
+
+For a particle of mass $m$ and speed $v$, the kinetic and potential energies are
+\begin{equation}
+  E_{\mathrm{k}} = \frac{1}{2} m v^{2}, \qquad
+  E_{\mathrm{p}} = m g h,
+  \label{eq:energies}
+\end{equation}
+where $g$ is the gravitational acceleration and $h$ is the height. Total
+mechanical energy is conserved, written as a multi-line aligned block:
+\begin{align}
+  E &= E_{\mathrm{k}} + E_{\mathrm{p}} \label{eq:total} \\
+    &= \frac{1}{2} m v^{2} + m g h \notag \\
+    &= \frac{1}{2} m v^{2} + m g h \qquad \text{(lossless case)}. \label{eq:expanded}
+\end{align}
+By \eqref{eq:total} and \eqref{eq:expanded} the total energy is constant.
+
+\section{Scripts and units}
+
+The $k$-th mode velocity is $u_{k}$ and its maximum is $u_{\mathrm{max}}$; the sum
+\begin{equation}
+  S = \sum_{\substack{i=1 \\ i \neq j}}^{N} \lvert x_{i} - x_{j} \rvert
+      \ge 0 .
+  \label{eq:sum}
+\end{equation}
+A typical length is \qty{3.0}{\metre}, and an energy density is
+\qty{1.2e3}{\joule\per\metre\cubed}. Euler's number is written $\mathrm{e}$,
+e.g.\ the decay $\mathrm{e}^{-\lambda t}$.
+
+\begin{theorem}[Energy conservation]\label{thm:energy}
+  An isolated system conserves its total mechanical energy.
+\end{theorem}
+\begin{proof}
+  From \eqref{eq:total}, $\mathrm{d}E/\mathrm{d}t = 0$.\qedhere
+\end{proof}
+
+\begin{definition}\label{def:ke}
+  Kinetic energy is the first equation in \eqref{eq:energies}.
+\end{definition}
+\begin{remark}
+  Theorem~\ref{thm:energy} holds only for lossless systems.
+\end{remark}
+
+\end{document}

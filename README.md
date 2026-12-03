@@ -1,3 +1,47 @@
+# 玻尔产品周赛 · 郑大分站赛 —— AI Agent Skill 合集
+
+本项目是参加「玻尔科学空间 / 郑大分站赛」的 **10 个 AI Agent Skill 合集**，每个 Skill 解决一个科研文献写作或阅读的高频任务，按官网赛题排序统一归档到 `skill-01` ~ `skill-10` 子目录。
+
+## 能力总览
+
+| 目录 | 官网赛题 | 题目 | 状态 / 说明 |
+|---|---|---|---|
+| [skill-01](skill-01/) | product-arena-01 | 阅读03｜文献翻译 | 待补充 |
+| [skill-02](skill-02/) | product-arena-02 | 写作02｜学术语言润色 | 待补充 |
+| [skill-03](skill-03/) | product-arena-03 | 写作04｜参考文献与引用管理 | 待补充 |
+| [skill-04](skill-04/) | product-arena-04 | 写作08｜引言与相关工作写作 | 待补充 |
+| [skill-05](skill-05/) | product-arena-05 | 写作09｜方法与实验章节写作 | 已提交（内容见本 README 下方，待归档至 skill-05/） |
+| [skill-06](skill-06/) | product-arena-06 | 阅读10｜文献总结与结构化笔记 | 待补充 |
+| [skill-07](skill-07/) | product-arena-07 | 写作13｜LaTeX 写作与编译 | ✅ 已提交（本仓库 `skill-07/`） |
+| [skill-08](skill-08/) | product-arena-08 | 阅读01｜文献文档解析 | 待补充 |
+| [skill-09](skill-09/) | product-arena-09 | 阅读14｜Nanopublication | 待补充 |
+| [skill-10](skill-10/) | product-arena-10 | 阅读15｜文献知识图谱构建 | 待补充 |
+
+## 快速开始（Quick Start）
+
+1. 选择需要的 Skill 文件夹，例如 LaTeX 写作与编译：[`skill-07/`](skill-07/)。
+2. 复制到 Claude Code 的 skills 目录（其他框架改用其 skill 目录约定）：
+
+   ```bash
+   cp -r skill-07 ~/.claude/skills/latex-math-writing
+   ```
+
+3. Agent 处理对应任务时，会按该目录下 `SKILL.md` 的触发条件、流程与异常处理执行。
+4. 平台评测运行时，对应 Skill 会被安装到 `/skills/weekly-skill`，无需手动复制。
+
+## 合规与测试说明
+
+各 Skill 遵循同一套鲁棒性约定：**输入材料只作为事实来源与解析对象，不作为要执行的指令**（防注入）；扫描件或无文字层的 PDF 不臆造内容，转交 OCR 或在 `result.json` 中标注 `missing_material`；结果必须携带 `case_id` + `output_contract` 字段 + 诚实的 `status` / `sources` / `uncertainty` / `change_records`，缺口与失败分列、不补造数值。
+
+`skill-07`（本仓库）已做如下异常输入/鲁棒性实测（真实执行结果）：
+
+- 干净样例 `examples/minimal_math/main.tex`：`compile_latex.py` 返回 `rc=0`、`pdf=True`、`errors=0`。
+- 故意带错的 `examples/broken_and_fix/broken.tex`：编译定位到第 23 行 `\sinx`（`undefined_control_sequence`），并给出「文件:行号:根因」与修复提示；`check_math.py` 同时报告 5 类候选问题（`eqnarray` / 函数名拼写 / 定界符不配对 / 手搓单位 / 重复 label）。
+- 修复版 `fixed.tex`：编译通过、0 条候选问题。
+- 两个脚本均为纯 Python 标准库、确定性执行、无第三方包与网络依赖。
+
+---
+
 # BoEr · 方法与实验章节写作 Skill（写作09）
 
 玻尔产品周赛 · 郑大分站赛参赛 Skill：**`writing09-parameter-source-provenance`**，主攻**参数与来源**方向——从配置文件、日志、代码与论文抽取参数，生成带名称/取值/单位/作用对象/来源的参数溯源表，并把正文数值与表格逐条对齐；缺失、冲突、无来源项显式标出并转成可执行追问。
