@@ -1,0 +1,74 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "output_contract": {},
+  "paper": {
+    "id": "np-paper-1",
+    "title": "",
+    "authors": [],
+    "year": null,
+    "venue": null,
+    "version": null,
+    "identifiers": { "doi": null, "arxiv": null, "pmid": null },
+    "source_file": ""
+  },
+  "nanopublications": [
+    {
+      "np_id": "np-0000000000000",
+      "assertion": {
+        "id": "a1",
+        "text": "",
+        "subject": "",
+        "relation": "",
+        "object": "",
+        "conditions": [],
+        "scope": null,
+        "qualifiers": [],
+        "modality": "factual",
+        "polarity": "positive",
+        "confidence_basis": "direct_quote"
+      },
+      "evidence": {
+        "quote": "",
+        "evidence_type": "direct",
+        "reason": null,
+        "location": {
+          "page": null,
+          "section": null,
+          "paragraph": null,
+          "sentence": null,
+          "figure": null,
+          "table": null,
+          "formula": null
+        }
+      },
+      "provenance": {
+        "paper_id": "np-paper-1",
+        "element": "sentence",
+        "locator_string": ""
+      },
+      "uncertainty": { "has": false, "notes": [] },
+      "checks": {
+        "granularity_ok": true,
+        "evidence_sufficient": true,
+        "relation_valid": true,
+        "subject_unambiguous": true,
+        "source_traceable": true
+      }
+    }
+  ],
+  "quality_report": {
+    "checked": 0,
+    "passed": 0,
+    "granularity_ok": 0,
+    "evidence_sufficient": 0,
+    "relation_valid": 0,
+    "subject_unambiguous": 0,
+    "source_traceable": 0,
+    "issues": []
+  },
+  "change_record": [],
+  "uncertainty": [],
+  "material_gaps": [],
+  "limits": ""
+}
