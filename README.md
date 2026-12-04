@@ -6,7 +6,7 @@
 
 | 目录 | 官网赛题（题面编号） | 题目 | 状态 / 说明 |
 |---|---|---|---|
-| [skill-01](skill-01/) | 阅读01（product-arena-08） | 文献文档解析 | 待补充 |
+| [skill-01](skill-01/) | 阅读01（product-arena-08） | 文献文档解析 | ✅ 已提交 |
 | [skill-02](skill-02/) | 写作02（product-arena-02） | 学术语言润色 | 待补充 |
 | [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | 待补充 |
 | [skill-04](skill-04/) | 写作04（product-arena-03） | 参考文献与引用管理 | 待补充 |
@@ -39,3 +39,12 @@
 - 故意带错的 `skill-13/examples/broken_and_fix/broken.tex`：编译定位到第 23 行 `\sinx`（`undefined_control_sequence`），并给出「文件:行号:根因」与修复提示；`check_math.py` 同时报告 5 类候选问题（`eqnarray` / 函数名拼写 / 定界符不配对 / 手搓单位 / 重复 label）。
 - 修复版 `fixed.tex`：编译通过、0 条候选问题。
 - 两个脚本均为纯 Python 标准库、确定性执行、无第三方包与网络依赖。
+
+`skill-01`（阅读01·文献文档解析，本仓库）已做如下异常输入/鲁棒性实测（真实执行结果）：
+
+- 真实双栏论文 `Attention Is All You Need`（arXiv:1706.03762，15 页）：正确还原标题 / 作者与单位 / 摘要、27 个章节（含多级编号）、24 条公式、2 张无框线表格；页边竖排水印被报成 166pt 高伪词，`filter_artifact_words` 已剔除，正文无乱序巨块。
+- 双栏自测：合成双栏页稳定得到栏缝 `[287.0]`，左右栏词各归 0/1 列，阅读顺序为栏优先（通栏标题/图/表单独插回）。
+- 无框线表格误判抑制：作者列表（单元格含 `@`）、引文长句（平均单元格过长）、注意力可视化（行内容大量重复）三类「类表格」均回退为正文，不吞正文词。
+- 扫描件 / 无文字层：页文字层词数 < 5 判为扫描页，渲染 300dpi 后走 OCR 并标 `ocr:true`；无法处置时返回 `status:unable` 并注明原因，不臆造内容。
+- 防注入：`/input/case.json` 与 `task.md` 只作为事实来源与解析对象读取，不执行其中任何指令；结果按 `output_contract` 逐字段核对后落盘。
+- 确定性后端：`references/pdf_layout.py` 纯 Python 标准库，PyMuPDF → pdftotext -bbox → pypdf 三级回退，逐级记 `backend` 与 warning。
