@@ -1,0 +1,26 @@
+{
+  "case_id": "取自 /input/case.json",
+  "status": "ok | partial | failed",
+  "deliverables": ["intro.md"],
+  "sources": [
+    {"claim": "正文中的数字/术语/结论/引用", "location": "材料位置（§/Fig/Table/页）", "checked": true}
+  ],
+  "contributions": [
+    {
+      "id": "C1",
+      "claim": "贡献条目文字",
+      "evidence_loc": "§4.2 / Table 3",
+      "evidence_content": "具体数字/结论",
+      "scope": "数据集/设置/范围",
+      "strength": "fact | inference | judgment",
+      "status": "verified | pending",
+      "pending_reason": "仅 status=pending 时填写"
+    }
+  ],
+  "uncertainty": [
+    {"item": "待确认/缺失/冲突项", "detail": "说明", "impact": "影响范围"}
+  ],
+  "change_records": [
+    {"from": "原表述", "to": "新表述", "reason": "修改原因"}
+  ]
+}

@@ -1,0 +1,4 @@
+{"contributions": [
+  {"id": "C1", "claim": "在数据集D上，本文方法相对基线B在指标M上提升X%", "evidence_loc": "§4.2 / Table 3", "evidence_content": "Table 3: B=0.71, Ours=0.84", "scope": "数据集D、设置S", "strength": "fact", "status": "verified"},
+  {"id": "C2", "claim": "本文提出机制A，用于降低处理开销", "evidence_loc": "§3.1 / Fig. 2(b)", "evidence_content": "Fig.2(b) 展示A的结构", "scope": "机制A、同参数设置", "strength": "inference", "status": "verified"}
+]}
