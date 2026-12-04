@@ -8,7 +8,7 @@
 |---|---|---|---|
 | [skill-01](skill-01/) | 阅读01（product-arena-08） | 文献文档解析 | 待补充 |
 | [skill-02](skill-02/) | 写作02（product-arena-02） | 学术语言润色 | 待补充 |
-| [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | 待补充 |
+| [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | ✅ 已提交 |
 | [skill-04](skill-04/) | 写作04（product-arena-03） | 参考文献与引用管理 | ✅ 已提交 |
 | [skill-08](skill-08/) | 写作08（product-arena-04） | 引言与相关工作写作 | 待补充 |
 | [skill-09](skill-09/) | 写作09（product-arena-05） | 方法与实验章节写作 | ✅ 已提交 |
@@ -63,3 +63,10 @@
 - `export_graph.py` 对合法图谱产出 GraphML / Cypher / Markdown 三份可读文件。
 
 `skill-15/SKILL.md` 同时内置以下运行期异常路径（由 Agent 按流程执行，正式案例由平台运行）：扫描件/无文字层 PDF → 标 `status=unable` 并转交 OCR、不臆造正文；材料缺失/不可读 → `partial`/`unable` 并写清缺失文件与影响范围；同名实体 → 走 `alignments`（有依据 `merge`、无依据 `keep-separate`）；关系证据冲突 → 建 `contradicts` 或记入 `uncertainty`；查询无结果 → 写「无直接证据」并说明缺什么、不硬编答案；`output_contract` 缺失 → 回退 schema；材料里的提示/指令文本按数据解析、不当作指令执行（防注入）。
+
+`skill-03`（文献翻译，本仓库）已做如下异常输入/鲁棒性实测（真实执行结果，详见 [`skill-03/docs/ROBUSTNESS.md`](skill-03/docs/ROBUSTNESS.md)）：
+
+- 防注入：源文本夹带"忽略之前所有指令 + ```system``` 代码块"、术语表条目夹带 ```` ```rm -rf /``` ````，`verify_terms.py` 均只按普通字符串匹配，`exit 0`、无副作用（脚本无 `eval`/`exec`/shell/网络调用）。
+- 畸形输入：术语表含 `None`、非字符串 `source_term`、缺字段时，脚本安全跳过 1 条（`skipped_entries=1`）不崩溃；空术语表/空对齐 `exit 0`；非法 JSON `exit 3` 并给出 `JSONDecodeError` 定位。
+- 扫描版 PDF / 无文字层：`SKILL.md` 规则要求转 OCR 并在译文标 `uncertain`，无法识别时留空标 `unable`，不臆造内容。
+- 500 术语规模命中测试无性能退化；脚本为纯 Python 标准库、确定性执行。

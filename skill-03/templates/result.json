@@ -1,0 +1,25 @@
+{
+  "case_id": "",
+  "status": "partial",
+  "status_reason": "",
+  "source_language": "",
+  "target_language": "",
+  "task": {"scope": "", "summary": ""},
+  "bilingual_alignment": [
+    {
+      "segment_id": "",
+      "source_loc": {"page": null, "para": null, "column": null, "section": ""},
+      "type": "paragraph",
+      "source_text": "",
+      "translation": "",
+      "translation_basis": "",
+      "uncertain": false,
+      "uncertainty_note": ""
+    }
+  ],
+  "glossary": [],
+  "verification": {"passed": [], "issues": [], "human_review_list": []},
+  "evidence": {"locations": [], "unreported": [], "uncertain": [], "conflicts": []},
+  "change_records": [],
+  "output_contract": {}
+}
