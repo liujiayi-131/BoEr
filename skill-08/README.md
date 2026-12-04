@@ -18,8 +18,8 @@
 - `references/citation-verification.md`：引用覆盖与元数据核对规则。
 - `references/error-handling.md`：异常处理决策表。
 - `templates/`：证据盘点表、贡献—证据对照表、`result.json` 模板。
-- `scripts/check_contributions.py`：贡献条目校验（字段/枚举/锚点/最高级词 `basis`/重复），纯 Python 标准库，有 ERROR 时 exit 非 0。
-- `scripts/check_manuscript.py`：结构与引用完整性校验（契约字段、四部分、引用元数据、来源定位、`artifacts` 存在性），并把结果写入 `verification.json`，纯 Python 标准库。
+- `scripts/check_contributions.py`：贡献条目校验（字段/枚举/锚点/最高级词 `basis`/重复），纯 Python 标准库，有 ERROR 时 exit 非 0（主校验）。
+- `scripts/check_manuscript.py`：结构与引用完整性校验（可选进阶：契约字段、四部分、引用元数据、来源定位、产物存在性），纯 Python 标准库。
 - `examples/`：最小示例与演示数据（示意，非正式案例结果）。
 
 ## 环境依赖
