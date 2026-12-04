@@ -1,0 +1,30 @@
+{
+  "case_id": "demo-1",
+  "status": "success",
+  "output_contract": { "manuscript": "demo_section.md", "result": "object" },
+  "result": { "manuscript": "demo_section.md", "result": "object" },
+  "sections": {
+    "background": "（示意）领域脉络与具体未解决问题。",
+    "related_work": "（示意）按方法路线分组的比较。",
+    "gap": "（示意）由已引文献缺口推出的空白。",
+    "contributions": "（示意）本文贡献 C1。"
+  },
+  "contributions": [
+    { "id": "C1", "claim": "在数据集D上，本文方法相对基线B在指标M上提升X%", "evidence_loc": "§4.2 / Table 3", "evidence_content": "Table 3: B=0.71, Ours=0.84", "scope": "数据集D、设置S", "strength": "fact", "status": "verified" }
+  ],
+  "references": [
+    { "id": "ref-1", "authors": "Author A, Author B", "year": "2024", "source": "Journal/Conference", "locator": "refs.bib", "checked": true }
+  ],
+  "sources": [
+    { "claim": "基线B在指标M上为0.71", "locator": { "file": "paper.pdf", "section": "Table 3", "quote": "B: 0.71" }, "strength": "direct" }
+  ],
+  "artifacts": [
+    { "path": "demo_section.md", "kind": "markdown", "description": "四部分成稿" }
+  ],
+  "change_records": [],
+  "uncertainty": [],
+  "limits": ["示意数据，非正式案例结果"],
+  "needs_human_confirmation": [],
+  "verification": { "contribution_check": "pass", "manuscript_check": "pass" },
+  "errors": []
+}

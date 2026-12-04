@@ -18,7 +18,8 @@
 - `references/citation-verification.md`：引用覆盖与元数据核对规则。
 - `references/error-handling.md`：异常处理决策表。
 - `templates/`：证据盘点表、贡献—证据对照表、`result.json` 模板。
-- `scripts/check_contributions.py`：确定性校验脚本（纯 Python 标准库，有 ERROR 时 exit 非 0）。
+- `scripts/check_contributions.py`：贡献条目校验（字段/枚举/锚点/最高级词 `basis`/重复），纯 Python 标准库，有 ERROR 时 exit 非 0。
+- `scripts/check_manuscript.py`：结构与引用完整性校验（契约字段、四部分、引用元数据、来源定位、`artifacts` 存在性），并把结果写入 `verification.json`，纯 Python 标准库。
 - `examples/`：最小示例与演示数据（示意，非正式案例结果）。
 
 ## 环境依赖
@@ -29,8 +30,9 @@
 ## 快速验证
 
 ```bash
-# 通过用例（exit 0）
-python3 scripts/check_contributions.py examples/demo_contributions_ok.json
+# 完整 result.json：贡献校验 + 结构/引用/来源/artifacts 完整性校验（均 exit 0）
+python3 scripts/check_contributions.py examples/demo_result.json
+python3 scripts/check_manuscript.py examples/demo_result.json examples/demo_section.md
 # 失败用例（预期 exit 1：缺 scope、pending 缺 pending_reason、最高级词缺 basis、锚点缺失）
 python3 scripts/check_contributions.py examples/demo_contributions_bad.json
 ```
