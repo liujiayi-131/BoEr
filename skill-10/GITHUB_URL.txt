@@ -1,1 +1,2 @@
-https://github.com/liujiayi-131/BoEr
+https://github.com/liujiayi-131/BoEr/tree/main/skill-10
+SKILL.md
