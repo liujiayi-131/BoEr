@@ -32,8 +32,10 @@ echo "$SKILL_ROOT"
 
 本技能随附资源（相对技能根目录）：
 
-- `scripts/compile_latex.py`：编译 + 解析 .log + 错误分类 + 机器可读诊断。
-- `scripts/check_math.py`：公式静态检查（成对括号、eqnarray、重复 label、上下标裸写、单位手搓等）。
+- `scripts/compile_latex.py`：编译 + 解析 .log + 错误分类 + 机器可读诊断（latexmk 优先，回退手动多轮，含 bibtex/biber）。
+- `scripts/check_math.py`：公式静态检查（成对括号、eqnarray、重复 label、上下标裸写、单位手搓、函数名拼写等）。
+- `scripts/check_refs.py`：交叉引用与参考文献核对（\ref/\eqref/\cite 目标是否命中 .aux、重复 label、未引用条目）。
+- `scripts/validate_result.py`：`result.json` 契约校验（case_id、output_contract 字段、status、artifacts 存在性、诚实性字段）。
 - `reference/math_style.md`：数学公式排版规则速查（优先级最高，冲突时以它为准）。
 - `reference/compile_errors.md`：错误分类与修复配方。
 - `templates/result_schema.md`：`result.json` 契约与填写说明。
@@ -46,10 +48,21 @@ echo "$SKILL_ROOT"
 2. **建立基线**：读实际材料，抽取事实、数字、术语、符号、公式与来源位置；不做标签式推断。
 3. **写/改 LaTeX**：按第 4 节公式规则与模板约束产出可编译 .tex。
 4. **编译诊断**：用 `scripts/compile_latex.py` 跑多轮编译，定位错误到文件:行号:根因并修复。
-5. **语义与模板核对**：用 `scripts/check_math.py` + 第 5 节清单，逐条确认公式与叙述一致、模板必填项齐全。
-6. **交付**：写 `/app/output/result.json`（含 `case_id` 与全部原始 `output_contract` 字段）与可编辑产物、渲染预览。
+5. **语义与模板核对**：用 `scripts/check_math.py` + `scripts/check_refs.py` + 第 7 节清单，确认公式与叙述一致、交叉引用收敛、模板必填项齐全。
+6. **交付**：写 `/app/output/result.json`（含 `case_id` 与全部原始 `output_contract` 字段）与可编辑产物、渲染预览，再用 `scripts/validate_result.py` 校验后落盘。
 
 每步先保存可用的中间产物，再继续改进；预算内优先保住“能编译的版本”，再逐项增强。
+
+### 工具调用矩阵（按阶段）
+
+| 阶段 | 命令（$SKILL_ROOT 为技能根目录） | 产出 / 判据 |
+|---|---|---|
+| 4 编译 | `python3 $SKILL_ROOT/scripts/compile_latex.py --dir <工程> --main <main.tex> --json compile_report.json` | `exit_code=0` 且 `errors=[]` |
+| 5a 公式 lint | `python3 $SKILL_ROOT/scripts/check_math.py <工程>` | 候选问题逐条复核 |
+| 5b 引用核对 | `python3 $SKILL_ROOT/scripts/check_refs.py <工程> --json refs_report.json` | 无 `undefined_ref/undefined_cite/duplicate_label` |
+| 6 交付校验 | `python3 $SKILL_ROOT/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --output-dir /app/output` | 0 error |
+
+四个脚本均为纯 Python 标准库、确定性执行、无网络依赖，可独立运行。
 
 ## 3. 读取输入与契约
 
@@ -155,16 +168,18 @@ python3 "$SKILL_ROOT/scripts/compile_latex.py" \
 
 ```bash
 python3 "$SKILL_ROOT/scripts/check_math.py" /app/work/main_project 2>&1 | head -80
+python3 "$SKILL_ROOT/scripts/check_refs.py" /app/work/main_project --json /app/work/refs_report.json
 ```
 
-`check_math.py` 是**静态 lint**，只报告候选问题，不代替人工确认。逐条核对：
+两个脚本都是**静态 lint**，只报告候选问题，不代替人工确认。逐条核对：
 
 1. 每个编号公式是否有 label，引用是否用 `\eqref`/`\ref`，label 是否唯一。
 2. `$`/`\(\)`/`\[\]`/`\left\right` 是否成对；是否存在 `eqnarray`。
 3. 上下标是否裸叠写；函数名是否正体；单位是否走 `siunitx`；变量/描述性下标正斜体是否正确。
 4. 定理/证明环境是否用 `amsthm` 且编号被正确引用。
-5. 公式符号与正文叙述逐项一致（符号定义、下标含义、数值、单位、正负号）。
-6. 模板必填项（作者、单位、摘要、关键词、致谢、基金、参考文献格式、章节结构）逐项覆盖。
+5. `check_refs.py` 报告的 `undefined_ref`/`undefined_cite` 必须清零：先跑 `compile_latex.py` 到 rerun 提示消失，再核对；仍不命中的是 label/key 拼写或 .bib 缺条目。
+6. 公式符号与正文叙述逐项一致（符号定义、下标含义、数值、单位、正负号）。
+7. 模板必填项（作者、单位、摘要、关键词、致谢、基金、参考文献格式、章节结构）逐项覆盖。
 
 ## 7. 交付与 result.json
 
@@ -188,6 +203,17 @@ python3 "$SKILL_ROOT/scripts/check_math.py" /app/work/main_project 2>&1 | head -
 
 填写模板与字段说明见 `templates/result_schema.md`。**只写真实发生的结果**；未完成的字段如实标 `null`/`"未完成"` 并在 `limits` 说明，不补造数字、分数或运行日志。示意输出见 `templates/result_schema.md` 末尾（明确标注为示例）。
 
+落盘前用契约校验脚本过一遍（0 error 才算交付）：
+
+```bash
+python3 "$SKILL_ROOT/scripts/validate_result.py" \
+  --case /input/case.json \
+  --result /app/output/result.json \
+  --output-dir /app/output
+```
+
+校验不通过按提示补齐：缺 `case_id`、缺 `output_contract` 字段、`status` 非法、`artifacts` 指向不存在的文件，都必须修复后重写，不要提交一份自己都校验不过的 `result.json`。
+
 ## 8. 异常处理
 
 | 现象 | 处置 |
@@ -210,8 +236,10 @@ python3 "$SKILL_ROOT/scripts/check_math.py" /app/work/main_project 2>&1 | head -
 - [ ] 函数名正体、单位走 `siunitx`、变量斜体、描述性下标正体。
 - [ ] 定理/证明用 `amsthm`，编号被正确引用。
 - [ ] 至少一次从零完整编译成功，日志无 rerun/undefined 硬伤。
+- [ ] `check_refs.py` 无 `undefined_ref`/`undefined_cite`/`duplicate_label`。
 - [ ] 符号与正文叙述逐项一致；数值/单位/正负号与材料一致。
 - [ ] `result.json` 含 `case_id` 与全部原始 `output_contract` 字段，状态/来源/不确定性/修改记录如实。
+- [ ] `validate_result.py` 返回 0 error（contract/case_id/status/artifacts 全部通过）。
 - [ ] 可编辑 .tex 与真实 PDF/PNG 预览均交付，未完成项已在 `limits` 说明。
 
 ## 10. 最小调用示例（示意，非正式案例）
@@ -228,8 +256,10 @@ task.md（示意）: 修复 main.tex 中多行公式对齐与 \eqref 引用，�
 2. 把 eqnarray 改为 align，补 \label{eq:demo}，单位改 siunitx。
 3. python3 $SKILL_ROOT/scripts/compile_latex.py --dir /app/work/demo --main main.tex --json /app/work/compile_report.json
 4. python3 $SKILL_ROOT/scripts/check_math.py /app/work/demo
-5. cp main.tex main.pdf main.log /app/output/; pdftoppm -png -r 150 /app/output/main.pdf /app/output/preview
-6. 写 /app/output/result.json（含 case_id、files、status=success、sources、change_records、compile）。
+5. python3 $SKILL_ROOT/scripts/check_refs.py /app/work/demo --json /app/work/refs_report.json
+6. cp main.tex main.pdf main.log /app/output/; pdftoppm -png -r 150 /app/output/main.pdf /app/output/preview
+7. 写 /app/output/result.json（含 case_id、files、status=success、sources、change_records、compile）。
+8. python3 $SKILL_ROOT/scripts/validate_result.py --case /input/case.json --result /app/output/result.json --output-dir /app/output
 
 示意输出 result.json:
 {"case_id":"demo-001","files":["main.tex","main.pdf"],"status":"success",
@@ -244,6 +274,7 @@ task.md（示意）: 修复 main.tex 中多行公式对齐与 \eqref 引用，�
 ## 11. 边界与限制
 
 - 本技能负责 LaTeX 公式正确性、编译通过与可复核交付；不负责生成“正确答案”，事实与数字始终以材料为准。
-- `check_math.py` 是启发式 lint，可能有漏报/误报；最终结论必须人工（或 Agent 逐项）确认。
+- `check_math.py` / `check_refs.py` 是启发式 lint，可能有漏报/误报；最终结论必须人工（或 Agent 逐项）确认。
+- `validate_result.py` 只做结构与契约核对，不评判内容正确性；内容仍以材料与模板为准。
 - 模板/期刊特有要求优先于本技能默认规则；冲突时在 `change_records`/`limits` 记录取舍。
 - 不保证在任意非标准 TeX 发行版或私有宏包环境可编译；环境差异如实写入 `limits`。

@@ -235,11 +235,22 @@ def manual_compile(engine, main_name, project_dir, max_passes, use_bib):
         log_text = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
         if use_bib and not had_bib and aux.exists():
             aux_text = aux.read_text(encoding="utf-8", errors="replace")
-            if re.search(r"\\citation\{", aux_text) and not (project_dir / (stem + ".bbl")).exists():
+            bcf = project_dir / (stem + ".bcf")
+            bbl = project_dir / (stem + ".bbl")
+            needs_bib = re.search(r"\\citation\{", aux_text) or re.search(r"\\abx@aux@cite", aux_text)
+            if needs_bib and not bbl.exists():
                 bib_candidates = sorted(project_dir.glob("*.bib"))
                 if bib_candidates:
-                    subprocess.run(["bibtex", stem], cwd=str(project_dir),
-                                   env=env, capture_output=True, text=True)
+                    if bcf.exists():
+                        # biblatex + biber（.bcf 存在时优先 biber）
+                        r_bib = subprocess.run(["biber", stem], cwd=str(project_dir),
+                                               env=env, capture_output=True, text=True)
+                        if r_bib.returncode != 0:
+                            subprocess.run(["bibtex", stem], cwd=str(project_dir),
+                                           env=env, capture_output=True, text=True)
+                    else:
+                        subprocess.run(["bibtex", stem], cwd=str(project_dir),
+                                       env=env, capture_output=True, text=True)
                     had_bib = True
         if not RERUN_RE.search(log_text) and last.returncode == 0:
             break
