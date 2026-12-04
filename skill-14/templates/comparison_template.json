@@ -1,0 +1,25 @@
+{
+  "case_id": "",
+  "passages": [
+    {
+      "passage_ref": "",
+      "baseline": {
+        "naive_output": "unavailable",
+        "assertion_count": 0,
+        "issues": []
+      },
+      "skill_output": {
+        "assertion_count": 0,
+        "evidence_bound": 0,
+        "location_traced": 0,
+        "quality_checks_passed": 0
+      }
+    }
+  ],
+  "gain": {
+    "assertion_granularity_delta": 0,
+    "evidence_binding_delta": 0,
+    "traceability_delta": 0,
+    "notes": []
+  }
+}
