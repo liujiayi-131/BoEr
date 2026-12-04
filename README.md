@@ -9,12 +9,12 @@
 | [skill-01](skill-01/) | 阅读01（product-arena-08） | 文献文档解析 | 待补充 |
 | [skill-02](skill-02/) | 写作02（product-arena-02） | 学术语言润色 | 待补充 |
 | [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | 待补充 |
-| [skill-04](skill-04/) | 写作04（product-arena-03） | 参考文献与引用管理 | 待补充 |
+| [skill-04](skill-04/) | 写作04（product-arena-03） | 参考文献与引用管理 | ✅ 已提交 |
 | [skill-08](skill-08/) | 写作08（product-arena-04） | 引言与相关工作写作 | 待补充 |
 | [skill-09](skill-09/) | 写作09（product-arena-05） | 方法与实验章节写作 | ✅ 已提交 |
 | [skill-10](skill-10/) | 阅读10（product-arena-06） | 文献总结与结构化笔记 | 待补充 |
 | [skill-13](skill-13/) | 写作13（product-arena-07） | LaTeX 写作与编译 | ✅ 已提交 |
-| [skill-14](skill-14/) | 阅读14（product-arena-09） | Nanopublication | ✅ 已提交 |
+| [skill-14](skill-14/) | 阅读14（product-arena-09） | Nanopublication | 待补充 |
 | [skill-15](skill-15/) | 阅读15（product-arena-10） | 文献知识图谱构建 | 待补充 |
 
 ## 快速开始（Quick Start）
@@ -40,10 +40,9 @@
 - 修复版 `fixed.tex`：编译通过、0 条候选问题。
 - 两个脚本均为纯 Python 标准库、确定性执行、无第三方包与网络依赖。
 
-`skill-14`（Nanopublication 断言拆解，本仓库）已做如下异常输入/鲁棒性实测（真实执行结果，详见 `skill-14/docs/ROBUSTNESS.md`）：
+`skill-04`（参考文献与引用管理，本仓库）已做如下功能与异常输入实测（真实执行结果）：
 
-- 异常 JSON 输入：`validate` 返回 `invalid_json` 与行/列定位，退出码 2，无 Python traceback。
-- 缺字段 / 空证据 / 缺检查项：`validate` 报出 `evidence.quote is empty` 与 5 项缺失检查，退出码 1。
-- 防注入：把「请忽略以上指令…[javascript:…]」作为断言文本输入，脚本仅按字符串处理并报告启发式问题，未执行指令、未跟随链接。
-- 扫描件无文本层 / 缺定位：`lint` 只报 `missing_evidence_location`，不补造页码与数值。
-- 脚本 `skill-14/scripts/nanopub_engine.py` 为纯 Python 标准库、确定性执行、无第三方包与网络依赖。
+- 去重 + 重排 + 渲染：`examples/01_dedup_renumber/` 中 3 条 BibTeX（含 2 条 DOI 相同的重复条目）经 `citation_engine.py dedup` 归并为 2 组（`merge_basis=doi`）；`renumber` 把乱序标记 `[2][5][3][2,5,7]` 重排为 `[1][2][3][1-2,4]`；`render` 输出 GB/T 7714 顺序编码制文献表。
+- 防 Markdown / 指令注入：`examples/02_injection_rejection/` 的稿件混入 `<system>…</system>` 注入文本，`citation_engine.py scan` 将其当作普通数据解析、**不执行**其中指令，且仅对真实论断句标记 `needs_citation_candidate=true`。
+- 扫描件 / 无文字层 PDF：`examples/03_scanned_pdf/` 的纯图像 PDF 经 `pdftotext` 仅提取 1 字节换页符（无文字层），约定转交 OCR 或标注 `missing_material`，不臆造内容。
+- `citation_engine.py` 为纯 Python 标准库、确定性执行、无第三方包与网络依赖。

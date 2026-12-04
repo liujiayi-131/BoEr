@@ -1,0 +1,22 @@
+{
+  "case_id": "<来自 /input/case.json>",
+  "status": "success",
+  "output_contract": {},
+  "target_artifact": {
+    "path": "output/manuscript_final.md",
+    "format": "markdown",
+    "description": "已插入并同步引用的可编辑成品"
+  },
+  "reference_list": {
+    "path": "output/references_final.json",
+    "count": 0,
+    "dedup": { "input_entries": 0, "merged": 0, "kept": 0 }
+  },
+  "fact_source_map": [],
+  "change_record": [],
+  "verification": [],
+  "uncertainty": [],
+  "material_gaps": [],
+  "human_confirmation": [],
+  "limits": ""
+}

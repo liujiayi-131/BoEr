@@ -1,0 +1,2 @@
+[1] LEE B, CHEN W. A multi-scale finite element method for fiber composites[J]. Journal of Examples, 2020, 35(2): 110-125.
+[2] X Y. Improved element partitioning strategy[J]. Int. J. Mech., 2019, 8(1): 1-9.

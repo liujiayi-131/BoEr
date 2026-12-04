@@ -1,0 +1,10 @@
+{
+  "manuscript": "本研究采用多尺度有限元方法。已有研究表明该方法误差可控制在5%以内[1]。此外，X于2019年提出改进策略[2]，Y在2021年证明其有效[3]。该现象已被多项研究确认[1-2,4]。我们据此提出新方案。\n",
+  "old_to_new": {
+    "2": 1,
+    "5": 2,
+    "3": 3,
+    "7": 4
+  },
+  "note": "renumbered by first appearance; consecutive runs joined with '-'"
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "reference_id": "r1",
+    "canonical": {
+      "_key": "lee2020",
+      "_type": "article",
+      "author": "Lee, B. and Chen, W.",
+      "title": "A multi-scale finite element method for fiber composites",
+      "journal": "Journal of Examples",
+      "year": "2020",
+      "volume": "35",
+      "number": "2",
+      "pages": "110-125",
+      "doi": "10.1234/ex.2020.035",
+      "reference_id": "r1"
+    },
+    "members": [
+      {
+        "index": 0,
+        "key": "lee2020",
+        "title": "A multi-scale finite element method for fiber composites",
+        "author": "Lee, B. and Chen, W.",
+        "year": "2020",
+        "doi": "10.1234/ex.2020.035"
+      },
+      {
+        "index": 1,
+        "key": "lee2020dup",
+        "title": "A Multi-Scale Finite Element Method for Fiber Composites",
+        "author": "B. Lee and W. Chen",
+        "year": "2020",
+        "doi": "10.1234/ex.2020.035"
+      }
+    ],
+    "merge_basis": "doi",
+    "member_count": 2
+  },
+  {
+    "reference_id": "r2",
+    "canonical": {
+      "_key": "x2019",
+      "_type": "article",
+      "author": "X, Y.",
+      "title": "Improved element partitioning strategy",
+      "journal": "Int. J. Mech.",
+      "year": "2019",
+      "volume": "8",
+      "number": "1",
+      "pages": "1-9",
+      "doi": "10.1234/ijm.2019.008",
+      "reference_id": "r2"
+    },
+    "members": [
+      {
+        "index": 2,
+        "key": "x2019",
+        "title": "Improved element partitioning strategy",
+        "author": "X, Y.",
+        "year": "2019",
+        "doi": "10.1234/ijm.2019.008"
+      }
+    ],
+    "merge_basis": "doi",
+    "member_count": 1
+  }
+]
