@@ -249,6 +249,68 @@ def cmd_lint(args):
     return 0
 
 
+def cmd_scaffold(args):
+    case = _load(Path(args.case))
+    case_id = case.get("case_id") or case.get("id") or ""
+    contract = case.get("output_contract") or case.get("contract") or {}
+    if isinstance(contract, dict):
+        contract_out = {k: ([] if isinstance(v, list) else None) for k, v in contract.items()}
+    elif isinstance(contract, list):
+        contract_out = [None] * len(contract)
+    else:
+        contract_out = contract
+    skeleton = {
+        "case_id": case_id,
+        "status": "partial",
+        "output_contract": contract_out,
+        "paper": {
+            "id": "np-paper-1", "title": "", "authors": [], "year": None,
+            "venue": None, "version": None,
+            "identifiers": {"doi": None, "arxiv": None, "pmid": None},
+            "source_file": "",
+        },
+        "nanopublications": [],
+        "quality_report": {
+            "checked": 0, "passed": 0, "granularity_ok": 0, "evidence_sufficient": 0,
+            "relation_valid": 0, "subject_unambiguous": 0, "source_traceable": 0, "issues": [],
+        },
+        "change_record": [], "uncertainty": [], "material_gaps": [],
+        "limits": "scaffold generated; fill assertions and evidence before marking success",
+    }
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as fh:
+        json.dump(skeleton, fh, ensure_ascii=False, indent=2)
+    print(json.dumps({
+        "status": "ok", "out": str(out), "case_id": case_id,
+        "output_contract_keys": list(contract_out.keys()) if isinstance(contract_out, dict) else None,
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_gain(args):
+    cmp_ = _load(Path(args.comparison))
+    granularity_delta = 0
+    evidence_delta = 0
+    trace_delta = 0
+    for p in cmp_.get("passages") or []:
+        b = p.get("baseline") or {}
+        s = p.get("skill_output") or {}
+        granularity_delta += int(s.get("assertion_count") or 0) - int(b.get("assertion_count") or 0)
+        evidence_delta += int(s.get("evidence_bound") or 0)
+        trace_delta += int(s.get("location_traced") or 0)
+    print(json.dumps({
+        "status": "ok",
+        "gain": {
+            "assertion_granularity_delta": granularity_delta,
+            "evidence_binding_delta": evidence_delta,
+            "traceability_delta": trace_delta,
+            "passages": len(cmp_.get("passages") or []),
+        },
+    }, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv):
     parser = argparse.ArgumentParser(prog="nanopub_engine.py")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -268,6 +330,15 @@ def main(argv):
     p = sub.add_parser("lint", help="deterministic granularity/quality heuristics")
     p.add_argument("--in", dest="in_", required=True)
     p.set_defaults(func=cmd_lint)
+
+    p = sub.add_parser("scaffold", help="generate result.json skeleton from case.json")
+    p.add_argument("--case", required=True)
+    p.add_argument("--out", required=True)
+    p.set_defaults(func=cmd_scaffold)
+
+    p = sub.add_parser("gain", help="compute gain deltas from comparison.json")
+    p.add_argument("--comparison", required=True)
+    p.set_defaults(func=cmd_gain)
 
     args = parser.parse_args(argv)
     return args.func(args)
