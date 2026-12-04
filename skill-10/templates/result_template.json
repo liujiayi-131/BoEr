@@ -1,0 +1,50 @@
+{
+  "case_id": "<从 /input/case.json 原样读取>",
+  "skill_id": "literature-structured-notes",
+  "status": "partial",
+  "generated_at": "<运行时间 ISO8601>",
+  "result": {
+    "chapters": [
+      {
+        "section_id": "3.2",
+        "section_title": "原文标题",
+        "page_start": 5,
+        "page_end": 7,
+        "purpose": "本章目的",
+        "method": "本章方法与关键条件",
+        "results": "本章结果（数值、图表号）",
+        "conclusion": "本章结论",
+        "not_reported": ["本章未报告的要素"],
+        "transition": "承接关系：承接上一章、引出下一章",
+        "key_claims": [
+          { "claim": "关键论断", "anchor": "§3.2 | p6 | 第2段", "quote": "原文逐字引用" }
+        ]
+      }
+    ],
+    "paper_card": {
+      "research_question": "研究问题",
+      "data": "数据与口径",
+      "methods": "方法",
+      "key_findings": ["主要发现（数值）"],
+      "conclusions": "结论",
+      "limitations": ["局限"],
+      "preconditions": ["结论成立的前提"],
+      "metadata": { "title": "", "authors": "", "journal": "", "year": "", "doi": "", "language": "" }
+    },
+    "knowledge_points": [
+      { "term": "概念/变量/方法名", "definition": "定义", "context": "章节", "synonyms": [], "anchor": "位置", "conflicts": null }
+    ]
+  },
+  "evidence": [
+    { "claim": "关键论断", "anchor": "§2 | p3 | 第1段 | Fig.1", "quote": "原文逐字引用" }
+  ],
+  "uncertainty": [
+    { "item": "不确定项", "reason": "为何不确定", "anchor": "位置或 null" }
+  ],
+  "unreported": ["原文未报告的项"],
+  "conflicts": [
+    { "description": "冲突描述", "locations": ["位置1", "位置2"] }
+  ],
+  "change_log": ["做了什么、为何做"],
+  "generated_files": ["除 result.json 外的产物相对路径（含渲染预览）"]
+}
