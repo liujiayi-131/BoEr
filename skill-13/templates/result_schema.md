@@ -42,11 +42,15 @@ print(json.dumps(d, ensure_ascii=False, indent=2)[:6000])
   "limits": [],
   "compile": {
     "engine": "pdflatex",
+    "engine_version": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2024)",
+    "document_class": "article 2023/05/17",
+    "packages": ["amsmath", "siunitx", "amsthm"],
     "passes": 3,
     "exit_code": 0,
     "error_count": 0,
     "warning_summary": "无硬伤；1 条 Overfull 待版式确认"
   },
+  "completion": {"error_count": 0, "warning_count": 0, "checked": ["title", "abstract", "bibliography"]},
   "errors": []
 }
 ```
@@ -63,7 +67,8 @@ print(json.dumps(d, ensure_ascii=False, indent=2)[:6000])
 | `change_records` | 每次修改 `{location, before, after, reason}`；未改动则空数组。 |
 | `uncertainty` | 不能确定、需要人工确认的点，逐条说明。 |
 | `limits` | 材料缺口、冲突、未满足的约束、环境限制，逐条说明。 |
-| `compile` | 来自 `scripts/compile_latex.py` 的输出摘要（真实数值）。 |
+| `compile` | 来自 `scripts/compile_latex.py` 的输出摘要（真实数值）：`engine/engine_version/document_class/packages/passes/exit_code/error_count/warning_summary`，供第三方复现。 |
+| `completion` | 来自 `scripts/check_deliverables.py` 的核对结果：`error_count/warning_count/checked`，供复核完整性。 |
 | `errors` | 失败时列出 `{code, message, location}`；成功时为空。 |
 
 ## 4. 状态判定

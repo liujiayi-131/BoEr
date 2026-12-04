@@ -187,6 +187,33 @@ def run(cmd, cwd, env):
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
 
 
+def engine_version(engine):
+    """Return (version_line, full) for the TeX engine, for reproducibility records."""
+    exe = shutil.which(engine)
+    if not exe:
+        return None, ""
+    try:
+        r = subprocess.run([exe, "--version"], capture_output=True, text=True, timeout=20)
+        txt = (r.stdout or r.stderr or "").strip()
+        first = txt.splitlines()[0] if txt else "(no version output)"
+        return first, txt
+    except Exception:
+        return None, ""
+
+
+def collect_env(log_text):
+    """Extract document class + package list from the .log for build reproducibility."""
+    dcls = re.findall(r"^Document Class:\s*(.+)$", log_text, flags=re.M)
+    pkgs = re.findall(r"^Package:\s*([^\s]+)\s*(\S*)", log_text, flags=re.M)
+    files = re.findall(r"^File:\s*([^\s]+)", log_text, flags=re.M)
+    packages = sorted({f"{p}" for p, _ in pkgs})
+    return {
+        "document_class": dcls[0].strip() if dcls else None,
+        "packages": packages,
+        "file_count": len(files),
+    }
+
+
 def latexmk_compile(engine, main_name, project_dir, max_passes, use_bib):
     latexmk = shutil.which("latexmk")
     if not latexmk:
@@ -293,12 +320,17 @@ def main():
         result = manual_compile(engine, main_name, project_dir, args.max_passes, args.bib)
 
     errors, warnings, badboxes, rerun = parse_log(result["log"], main_name)
+    ver_line, ver_full = engine_version(engine)
+    env_info = collect_env(result["log"])
 
     report = {
         "dir": str(project_dir),
         "main": main_name,
         "engine": engine,
+        "engine_version": ver_line,
         "tool": result["tool"],
+        "document_class": env_info["document_class"],
+        "packages": env_info["packages"],
         "returncode": result["returncode"],
         "pdf_produced": result["pdf"],
         "error_count": len(errors),
