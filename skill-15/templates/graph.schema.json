@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/lit-kg/1.0/graph.schema.json",
+  "title": "literature knowledge graph (lit-kg/1.0)",
+  "type": "object",
+  "required": ["schema_version", "papers", "nodes", "edges", "queries"],
+  "properties": {
+    "schema_version": {"const": "lit-kg/1.0"},
+    "case_id": {"type": "string"},
+    "created_at": {"type": "string"},
+    "papers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "doi", "title"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "doi": {"type": "string"},
+          "title": {"type": "string"},
+          "authors": {"type": "array", "items": {"type": "string"}},
+          "license": {"type": "string"},
+          "source_hash": {"type": "string"}
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "surface", "canonical", "source_id",
+                     "paragraph_id", "quote", "section", "attribution",
+                     "evidence_strength"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["researcher", "material", "method", "task", "metric", "conclusion"]},
+          "surface": {"type": "string"},
+          "canonical": {"type": "string"},
+          "aliases": {"type": "array", "items": {"type": "string"}},
+          "source_id": {"type": "string"},
+          "paragraph_id": {"type": "string"},
+          "quote": {"type": "string", "maxLength": 300},
+          "section": {"type": "string"},
+          "attribution": {"enum": ["self", "cited", "unknown"]},
+          "evidence_strength": {"enum": ["direct", "inferred", "ambiguous"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "head", "tail", "direction", "source_id",
+                     "paragraph_id", "quote", "attribution", "evidence_strength"],
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"enum": ["uses", "compares", "outperforms", "supports", "contradicts", "mentions", "derives_from"]},
+          "head": {"type": "string"},
+          "tail": {"type": "string"},
+          "direction": {"type": "string"},
+          "conditions": {"type": "string"},
+          "source_id": {"type": "string"},
+          "paragraph_id": {"type": "string"},
+          "quote": {"type": "string", "maxLength": 300},
+          "attribution": {"enum": ["self", "cited", "unknown"]},
+          "evidence_strength": {"enum": ["direct", "inferred", "ambiguous"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "alignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "entities", "basis", "decision", "rationale"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["merge", "distinct", "conflict"]},
+          "entities": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "basis": {"type": "string"},
+          "decision": {"enum": ["merge", "keep-separate"]},
+          "rationale": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "paragraph_id", "quote"],
+              "properties": {
+                "source_id": {"type": "string"},
+                "paragraph_id": {"type": "string"},
+                "quote": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "queries": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "query", "result_node_ids", "result_edge_ids", "answer", "evidence", "unresolved"],
+        "properties": {
+          "id": {"type": "string"},
+          "query": {"type": "string"},
+          "result_node_ids": {"type": "array", "items": {"type": "string"}},
+          "result_edge_ids": {"type": "array", "items": {"type": "string"}},
+          "answer": {"type": "string"},
+          "evidence": {"type": "array", "minItems": 1},
+          "unresolved": {"type": "string"}
+        }
+      }
+    },
+    "uncertainty": {"type": "array"},
+    "change_log": {"type": "array"}
+  }
+}

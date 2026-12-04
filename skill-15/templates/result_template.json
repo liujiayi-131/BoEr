@@ -1,0 +1,30 @@
+{
+  "case_id": "<从 /input/case.json 原样读取>",
+  "skill_id": "literature-kg-builder",
+  "status": "success",
+  "status_reason": "<一句话：成功/部分完成/无法判断/拒答的原因>",
+  "generated_at": "<ISO8601 UTC>",
+  "output_contract": {
+    "<契约字段名>": "<从 graph.json 对应内容回填，逐个字段，勿留空>"
+  },
+  "summary": {
+    "paper_count": 2,
+    "node_count": 0,
+    "edge_count": 0,
+    "nodes_by_type": {
+      "researcher": 0,
+      "material": 0,
+      "method": 0,
+      "task": 0,
+      "metric": 0,
+      "conclusion": 0
+    },
+    "edges_by_type": {},
+    "alignments": { "merge": 0, "distinct": 0, "conflict": 0 },
+    "query_count": 0
+  },
+  "queries": [],
+  "uncertainty": [],
+  "change_log": [],
+  "graph_file": "graph.json"
+}
