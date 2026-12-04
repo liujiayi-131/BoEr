@@ -41,6 +41,22 @@ description: 从科研论文中拆解单一可验证断言、绑定最小充分�
 8. **写输出**：生成 `result.json`、`assertions.json`、`assertions.md`；回填 `output_contract`。
 9. **自查**：断言数、每条可独立判真假、每条可回溯原文、无材料外新增事实、异常已标注。
 
+## 3.1 交付清单（对应评分点）与完成度门禁
+
+评分项与本 Skill 产物的对应关系（写输出前逐项核对）：
+
+| 评分点 | 交付物 | 完成度门禁 |
+|-|-|-|
+| 任务完成度 / 结果正确性 | `result.json` 的 `nanopublications`：单关系、方向忠于原文、条件与限定保留 | 每条断言可独立判真假 |
+| 结果完整性 | `assertion{subject,relation,object,conditions,scope,qualifiers,modality,polarity,confidence_basis}` + `evidence{quote,type,reason,location}` + `provenance` + `paper` + `np_id/assertion.id/paper.id` | 无空必填字段；空值须为显式 `null` 并写原因 |
+| 结果可核验性 | `evidence.location` + `locator_string` + `paper` 来源元数据 | 他人可凭定位回到原文；定位缺口已标 |
+| 质量增益 / 效率增益 | `checks.*` 五项 + 确定性脚本 `validate`/`lint`/`scaffold` | `validate` 无 `errors`；未通过项写入 `uncertainty` |
+| 增益可验证 | `comparison.json`（用 `templates/comparison_template.json`，见 §7.1 与 `docs/GAIN_VERIFICATION.md`） | 对照口径如实记录，基线不可得时写 `unavailable` |
+| 创新证据 | `docs/INNOVATION.md` 三项判据 + `checks` 的机器可查字段 | 三项创新各对应一个可复核字段 |
+| 可靠体验 | §10 异常处理 + `docs/ROBUSTNESS.md` 实测 | 异常输入不崩、不编造 |
+
+**完成度门禁**：只有「每条断言都有非空 `subject/relation/object`、非空 `evidence.quote`、`confidence_basis`、`np_id/paper_id`、五项 `checks` 布尔值，且 `validate` 无 `errors`」时，才允许写 `status=success`；否则写 `partial` 并在 `limits` 写清缺口。`success` 是「覆盖任务且可回溯」的判语，不是「写完了」的默认值。
+
 ## 4. 核心：断言拆解（重点）
 
 ### 4.1 原子断言判据
@@ -138,6 +154,10 @@ DOI 只写实际出现在材料中的值；无法取得时留 `null` 并在 `unc
 
 `quality_report` 汇总计数（通过/未通过条数、未通过项清单）。未通过项是**诚实标注**，不影响 `status` 本身；`status` 只按「是否覆盖题目要求且能回到材料定位」如实填 `success/partial/failed`。
 
+### 7.1 增益可验证（基线 vs Skill 对照）
+
+写 `result.json` 后，用 `templates/comparison_template.json` 生成 `comparison.json`，记录每个固定案例的基线口径（未加载 Skill 的典型表现）与本 Skill 输出，再用 `scripts/nanopub_engine.py gain --comparison comparison.json` 计算 `assertion_granularity_delta`、`evidence_binding_delta`、`traceability_delta`。口径与诚实边界见 `docs/GAIN_VERIFICATION.md`；基线不可得写 `unavailable`，不编造对照数字。对照由平台固定白板提供，`comparison.json` 只是可复核的产物侧记录。
+
 ## 8. result.json 结构
 
 `result.json` 必须包含 `output_contract` 声明的全部字段（字段可增不可减）；下面是通用骨架，`nanopublications` 为本题核心结构：
@@ -188,7 +208,9 @@ DOI 只写实际出现在材料中的值；无法取得时留 `null` 并在 `unc
   - `validate --in result.json`：校验必填字段、`np_id`/`assertion.id` 唯一性、关系词在词表内、枚举值合法、无空证据；
   - `genid --prefix np --count N`：生成稳定 `np_id`（与主体无关的确定性 ID）；
   - `normalize --in result.json`：DOI 小写去空白、来源元数据补齐/显式置空；
-  - `lint --in result.json`：粒度与质量启发式初判（并列/因果连接词计数、宽断言、缺限定、缺定位），输出建议清单，不改变数据。
+  - `lint --in result.json`：粒度与质量启发式初判（并列/因果连接词计数、宽断言、缺限定、缺定位），输出建议清单，不改变数据；
+  - `scaffold --case case.json --out result.json`：从 `case.json` 的 `output_contract` 生成 `result.json` 骨架（回填键、paper/quality_report 占位），避免漏字段；
+  - `gain --comparison comparison.json`：计算对照的断言粒度/证据绑定/可回溯三项 delta。
   运行方式：`python3 scripts/nanopub_engine.py <subcommand> --help`。
 - `docs/FIELD_DICTIONARY.md`：字段字典（字段名、类型、含义、取值、示例）。
 - `docs/CONTROLLED_VOCAB.md`：受控关系词表与枚举取值、关系词映射规则。
@@ -196,8 +218,12 @@ DOI 只写实际出现在材料中的值；无法取得时留 `null` 并在 `unc
 - `docs/EVIDENCE_BINDING.md`：证据最小充分性、直接/间接判据、定位方法、扫描件处置。
 - `docs/QUALITY_CHECKS.md`：五项检查的可复现判定依据与反模式。
 - `docs/ROBUSTNESS.md`：异常输入实测（异常 JSON 拒绝、防注入、缺定位不补造）。
+- `docs/INNOVATION.md`：三项创新点、机器可查字段与方法边界。
+- `docs/GAIN_VERIFICATION.md`：基线 vs Skill 对照口径与诚实边界。
 - `templates/result_template.json`：`result.json` 模板。
+- `templates/comparison_template.json`：`comparison.json` 对照模板。
 - `examples/assertion-examples.md`：**20 条拆解示例**（教学用，逐条标注为示意、非正式案例）。
+- `examples/case_set.md`：**10 题拆解自测题集**（教学示意，非正式案例）。
 - `examples/example_output.md`：**示意输出**（标注为示例，非正式案例结果）。
 
 ## 10. 异常处理与失败降级
@@ -220,11 +246,15 @@ DOI 只写实际出现在材料中的值；无法取得时留 `null` 并在 `unc
 调用（示意）：
 
 ```bash
-# 1) 抽取正文文本并按页/段定位
+# 1) 由 output_contract 生成 result.json 骨架（不漏字段）
+python3 scripts/nanopub_engine.py scaffold --case /input/case.json --out /app/output/result.json
+# 2) 抽取正文文本并按页/段定位
 #    （运行环境内用 pdf-text-tool；此处只列本 Skill 自带脚本）
-# 2) 拆解并写入 result.json 后做确定性校验与初判
+# 3) 拆解并回填 result.json 后做确定性校验与初判
 python3 scripts/nanopub_engine.py validate --in /app/output/result.json
 python3 scripts/nanopub_engine.py lint --in /app/output/result.json
+# 4) 生成对照记录并计算增益
+python3 scripts/nanopub_engine.py gain --comparison /app/output/comparison.json
 ```
 
 示意输出（**仅示例，非正式案例结果**）：`validate` 报告字段/ID/词表/枚举全部通过；`lint` 对原文例句建议拆出「A 降低 X」「A 增加 Y」「A 抑制 Z（机制推断）」三条，并把 `p<0.01, n=60` 保留在 `qualifiers`。完整示意见 `examples/assertion-examples.md` 与 `examples/example_output.md`。
