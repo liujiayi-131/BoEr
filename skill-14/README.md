@@ -17,13 +17,17 @@ docs/
   EVIDENCE_BINDING.md         证据最小充分性与定位方法
   QUALITY_CHECKS.md           五项质量检查的可复现判定依据
   ROBUSTNESS.md               异常输入实测（防注入、拒绝异常/缺字段、缺定位不补造）
+  INNOVATION.md               三项创新点、机器可查字段与方法边界
+  GAIN_VERIFICATION.md        基线 vs Skill 对照口径与诚实边界
 scripts/
-  nanopub_engine.py           确定性校验/ID/规范化/粒度初判脚本（标准库）
+  nanopub_engine.py           确定性校验/ID/规范化/粒度初判/骨架生成/增益计算（标准库）
 templates/
   result_template.json        result.json 模板
+  comparison_template.json    comparison.json 对照模板
 examples/
   README.md                   示例说明（教学示意，非正式案例）
   assertion-examples.md       20 条拆解示例（教学示意）
+  case_set.md                 10 题拆解自测题集（教学示意）
   example_output.md           示意输出（非正式案例结果）
 ```
 
@@ -32,10 +36,15 @@ examples/
 无第三方依赖，运行环境需 Python 3（标准库）。Skill 的执行主体是 Agent（按 `SKILL.md` 规则调用材料解析与抽取）；`scripts/nanopub_engine.py` 是**确定性辅助**，用于自检：
 
 ```bash
+# 由 case.json 的 output_contract 生成 result.json 骨架
+python3 scripts/nanopub_engine.py scaffold --case /input/case.json --out /app/output/result.json
+# 回填后做确定性校验与初判
 python3 scripts/nanopub_engine.py validate --in /app/output/result.json
 python3 scripts/nanopub_engine.py lint --in /app/output/result.json
 python3 scripts/nanopub_engine.py normalize --in /app/output/result.json
 python3 scripts/nanopub_engine.py genid --count 5
+# 对照增益
+python3 scripts/nanopub_engine.py gain --comparison /app/output/comparison.json
 ```
 
 运行时约定（Harbor / DeepSeek Harness，详见 `SKILL.md` §1）：
