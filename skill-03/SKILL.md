@@ -53,6 +53,24 @@ description: 科研文献双语对照翻译与核验工作流。Use when 需要�
 - `verification`：自检结果与需人工确认清单。
 - `evidence`：关键结论的来源定位（页码/段落/图表/字段/公式）与未报告、无法判断项。
 - `change_records`：历次修改记录。
+- `quality`：质量自评指标（覆盖、要素、术语一致率、可核验率、缺口清单，由 `scripts/quality_report.py` 生成）。
+
+## 完整性要求（硬性清单）
+
+翻译结果**必须覆盖**以下要素，缺一不可；原文确实没有的要素，在 `evidence` 中写明"原文无此项"，不得静默省略：
+
+| 要素 | 段号约定 | 交付要求 |
+|-|-|-|
+| 标题与摘要 | `S0.x` | 逐句翻译，保留结构与结论 |
+| 全部正文段落 | `S<节>.<段>` | 段号与原文一一对应，不漏、不重、不错位 |
+| 图表题注 | `F<n>` | 完整翻译，`Fig. n`/`Table n` 编号原样保留 |
+| 表头 | `T<n>` | 表头逐格翻译，单位保留 |
+| 公式及编号 | `Eq<n>` | LaTeX 原式保留，编号 `Eq(n)` 一致 |
+| 文献引用标记 | 正文内 | `[n]`/`(作者, 年)` 原样保留，编号不变 |
+| 参考文献条目 | `Ref<n>` | 作者/题名/期刊/卷期页不增删，无法解析单独标注 |
+| 术语表 | `glossary` | 每条含锁定译名、首次出现与全篇出现位置 |
+
+交付前运行 `scripts/quality_report.py result.json`，硬性门槛为：**段落覆盖率 100%**、**术语一致率 100%**、**可核验率 100%**（每段都有 `source_loc` + `translation_basis`）、**要素类型无缺失**。任一项未达标即补齐后再交付，或把缺口如实写入 `evidence`/`uncertainty` 并置 `status=partial`。
 
 ## 工作流程
 
@@ -101,14 +119,16 @@ description: 科研文献双语对照翻译与核验工作流。Use when 需要�
 2. **数字/单位/公式/编号**：逐段核对数字、单位、公式、图表编号、文献引用标记是否与原文一致。
 3. **否定与限定**：核对否定关系、限定条件、因果/让步未被削弱或颠倒。
 4. **指代**：核对代词指代对象明确且一致。
-5. 输出 `verification`：通过项、问题项、需人工确认清单（`human_review_list`）。译不准或无法判断处**明确标注**，不模糊处理。
+5. **完整性/可核验性自评**：运行 `python3 scripts/quality_report.py result.json`，得到段落覆盖率、术语一致率、要素覆盖、可核验率与缺口清单；缺口逐项补齐（补译空段、补 `source_loc`/`translation_basis`、补缺失要素），直到硬性门槛通过。
+6. 输出 `verification`：通过项、问题项、需人工确认清单（`human_review_list`）。译不准或无法判断处**明确标注**，不模糊处理；无法补齐的缺口如实写入 `evidence`，不得伪装成已通过。
 
 ### 阶段 6：输出 result.json
 
-1. 按 `references/output-schema.md` 与 `templates/result.json` 组装 `result.json`，**完整包含 `output_contract` 全部字段**与 `case_id`。
+1. 按 `references/output-schema.md` 与 `templates/result.json` 组装 `result.json`，**完整包含 `output_contract` 全部字段**与 `case_id`，并把 `scripts/quality_report.py` 的输出写入 `quality` 字段。
 2. 写明 `status`、`evidence`（来源定位、未报告项、无法判断项）、`uncertainty`、`change_records`。
-3. 可编辑产物（如双语对照的 Markdown/Office/表格）写入 `/app/output`；若为 Office/幻灯片/图形式，同时导出 PDF/PNG 预览便于复核。
-4. 部分完成时明确标注已完成范围与未完成/存疑部分，不隐瞒。
+3. **状态门槛**：`status=success` 仅当硬性门槛全部通过（覆盖率/术语一致率/可核验率 100%、要素无缺失）；否则如实置 `status=partial`（或 `unable`），并在 `status_reason` 写明未达标项与可人工接管位置。
+4. 可编辑产物（如双语对照的 Markdown/Office/表格）写入 `/app/output`；若为 Office/幻灯片/图形式，同时导出 PDF/PNG 预览便于复核。
+5. 部分完成时明确标注已完成范围与未完成/存疑部分，不隐瞒。
 
 ## 异常处理
 
@@ -135,6 +155,7 @@ description: 科研文献双语对照翻译与核验工作流。Use when 需要�
 - `templates/glossary.json`：术语表模板。
 - `templates/result.json`：结果模板。
 - `scripts/verify_terms.py`：术语一致性机械校验脚本（Python 标准库，无第三方依赖）。
+- `scripts/quality_report.py`：译文质量自评脚本（覆盖率/要素/术语一致率/可核验率/缺口清单，Python 标准库）。
 - `examples/minimal-example.md`：最小调用示例。
 
 ## 限制与维护

@@ -43,6 +43,13 @@
     "issues": [{"segment_id": "string", "type": "string", "detail": "string", "fixed": true}],
     "human_review_list": [{"segment_id": "string", "type": "string", "detail": "string"}]
   },
+  "quality": {
+    "coverage": {"total_segments": 0, "translated_segments": 0, "coverage_rate": 0.0, "empty_segments": []},
+    "elements": {"figure_captions": 0, "table_headers": 0, "equations": 0, "reference_entries": 0, "citation_marker_segments": 0},
+    "terminology": {"terms_hit": 0, "consistent_terms": 0, "consistency_rate": 1.0, "issues": []},
+    "verifiability": {"verifiable_segments": 0, "total_segments": 0, "verifiability_rate": 0.0, "unverifiable_segments": []},
+    "gaps": ["string"]
+  },
   "evidence": {
     "locations": [{"segment_id": "string", "page": 4, "para": 3, "what": "string — 定位内容"}],
     "unreported": ["string — 原文未报告/未提供的项"],
@@ -58,8 +65,8 @@
 
 ## 状态取值
 
-- `success`：覆盖任务要求，关键结论可回指原文定位。
-- `partial`：部分完成，明确标注已完成范围与未完成/存疑部分。
+- `success`：硬性门槛全部通过（`quality.coverage.coverage_rate=1.0`、`quality.terminology.consistency_rate=1.0`、`quality.verifiability.verifiability_rate=1.0`、要素无缺失），且关键结论可回指原文定位。
+- `partial`：部分完成，明确标注已完成范围与未完成/存疑部分；未达硬性门槛时如实使用本状态并说明原因。
 - `unable`：无法判断或无法完成，说明原因（如扫描件不可识别、材料缺失）。
 - `refused`：拒答及原因。
 

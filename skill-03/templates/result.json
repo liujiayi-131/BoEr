@@ -19,6 +19,13 @@
   ],
   "glossary": [],
   "verification": {"passed": [], "issues": [], "human_review_list": []},
+  "quality": {
+    "coverage": {"total_segments": 0, "translated_segments": 0, "coverage_rate": 0.0, "empty_segments": []},
+    "elements": {"figure_captions": 0, "table_headers": 0, "equations": 0, "reference_entries": 0, "citation_marker_segments": 0},
+    "terminology": {"terms_hit": 0, "consistent_terms": 0, "consistency_rate": 1.0, "issues": []},
+    "verifiability": {"verifiable_segments": 0, "total_segments": 0, "verifiability_rate": 0.0, "unverifiable_segments": []},
+    "gaps": []
+  },
   "evidence": {"locations": [], "unreported": [], "uncertain": [], "conflicts": []},
   "change_records": [],
   "output_contract": {}

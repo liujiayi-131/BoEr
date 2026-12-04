@@ -15,7 +15,8 @@ skill-03/
 ├── GITHUB_URL.txt                  公开仓库链接（供赛事生态项使用）
 ├── references/                     详细规则：术语抽取锁定 / 分段 / 核验清单 / result.json schema
 ├── scripts/
-│   └── verify_terms.py             术语一致性机械核验（纯标准库，防注入，无副作用）
+│   ├── verify_terms.py             术语一致性机械核验（纯标准库，防注入，无副作用）
+│   └── quality_report.py           译文质量自评（覆盖率/要素/术语一致率/可核验率/缺口）
 ├── templates/
 │   ├── glossary.json               术语表模板
 │   └── result.json                 result.json 骨架
@@ -39,7 +40,8 @@ skill-03/
 4. 按 `references/terminology-guidelines.md` 抽取术语、锁定译名，写入 `/app/work/glossary.json`。
 5. 分段翻译（携带术语表 + 前段上下文），产出 `/app/work/bilingual_alignment.json`。
 6. 运行 `python3 scripts/verify_terms.py glossary.json bilingual_alignment.json` 核验术语一致性，并按 `references/verification-checklist.md` 做关系要素自检。
-7. 按 `references/output-schema.md` 组装 `/app/output/result.json`（含 `case_id` + `output_contract` 全字段 + 诚实状态）。
+7. 运行 `python3 scripts/quality_report.py result.json` 自评覆盖率/要素覆盖/术语一致率/可核验率，补齐缺口直到硬性门槛通过。
+8. 按 `references/output-schema.md` 组装 `/app/output/result.json`（含 `case_id` + `output_contract` 全字段 + `quality` 指标 + 诚实状态）。
 
 本地复现核验（不依赖平台）：
 
@@ -62,4 +64,4 @@ python3 scripts/verify_terms.py templates/glossary.json examples/bilingual_align
 ## 失败处理
 
 - 见 `SKILL.md` 的"异常处理"表；预算耗尽时立即保存 `partial` 状态的 `result.json`。
-- 自查：`references/verification-checklist.md`（逐项打勾）+ `scripts/verify_terms.py`（机械核验）。
+- 自查：`references/verification-checklist.md`（逐项打勾）+ `scripts/verify_terms.py`（机械核验术语一致性）+ `scripts/quality_report.py`（量化完整性与可核验率）。

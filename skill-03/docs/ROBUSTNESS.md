@@ -28,7 +28,21 @@
 python3 scripts/verify_terms.py <glossary.json> <bilingual_alignment.json> --json
 ```
 
-## 三、边界说明
+## 三、质量自评（quality_report.py）
+
+`quality_report.py` 把"完整性/术语一致性/可核验性"量化为可复核指标，输出覆盖率、要素覆盖、术语一致率、可核验率与缺口清单，作为 `result.json` 的 `quality` 字段与交付门槛。真实运行结果：
+
+| 测试 | 结果 |
+|-|-|
+| 完整通过样例（含正文/图注/公式 + 术语表） | exit 0，`coverage=1.0`、`consistency=1.0`、`verifiability=1.0`、0 缺口 |
+| 有缺口样例（空译文 + 缺术语译名 + 缺 source_loc） | exit 1，正确报出 4 项缺口（空段、术语不一致、不可核验、缺要素） |
+| 缺要素（无表头/参考文献类型） | exit 1，缺口列明 `未见要素类型: table_header/reference` |
+| 空输入 | exit 1，报"无任何段落" |
+| 非法 JSON | exit 3，stderr 明确报告 `JSONDecodeError` |
+
+脚本与 `verify_terms.py` 同为纯 Python 标准库、确定性执行、无副作用。硬性门槛（覆盖率/术语一致率/可核验率 100%、要素无缺失）未通过时，Skill 按 `SKILL.md` 要求如实置 `status=partial` 并说明未达标项，不伪装通过。
+
+## 四、边界说明
 
 - 机械核验只保证"锁定译名统一出现/无源语残留"，**不评判译名本身优劣**；译名是否恰当仍需领域判断，属 `verification.human_review_list` 范畴。
 - 扫描件"拒绝臆造"是规则约束而非可执行脚本，其有效性由平台在 3 个固定案例上以实际结果对照验证；本仓库不预设官方案例结果。
