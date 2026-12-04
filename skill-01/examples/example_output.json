@@ -1,0 +1,55 @@
+{
+  "_note": "仅示例，不冒充正式案例结果",
+  "source": "example.pdf",
+  "backend": "pdftotext",
+  "page_count": 2,
+  "title": "A Study of Deep Learning Methods",
+  "authors": ["Alice Zhang", "Bob Li", "Zhengzhou University"],
+  "abstract": "We study several methods for training neural networks …",
+  "pages": [
+    {
+      "page": 1,
+      "width": 612.0,
+      "height": 792.0,
+      "column_cuts": [306.0],
+      "page_decor": ["arXiv:2024.00000v1"],
+      "blocks": [
+        {"id": "p1-b1", "page": 1, "type": "title", "bbox": [72, 90, 540, 116], "text": "A Study of Deep Learning Methods", "span_full_width": true, "column": null},
+        {"id": "p1-b2", "page": 1, "type": "author", "bbox": [200, 122, 420, 150], "text": "Alice Zhang, Bob Li", "span_full_width": true, "column": null},
+        {"id": "p1-b3", "page": 1, "type": "heading", "bbox": [72, 170, 140, 186], "text": "Abstract", "span_full_width": true, "column": null},
+        {"id": "p1-b4", "page": 1, "type": "abstract", "bbox": [72, 190, 540, 260], "text": "We study several methods …", "span_full_width": true, "column": null},
+        {"id": "p1-b5", "page": 1, "type": "heading", "bbox": [72, 270, 200, 290], "text": "1 Introduction", "span_full_width": true, "column": null},
+        {"id": "p1-b6", "page": 1, "type": "paragraph", "bbox": [72, 300, 262, 480], "text": "…", "span_full_width": false, "column": 0},
+        {"id": "p1-b7", "page": 1, "type": "figure_caption", "bbox": [72, 520, 262, 540], "text": "Figure 1: Overview of the framework.", "span_full_width": false, "column": 0}
+      ],
+      "tables": [
+        {"id": "p1-t1", "page": 1, "bbox": [72, 560, 540, 640], "rows": [["Method", "Accuracy", "F1"], ["CNN", "0.912", "0.905"], ["RNN", "0.887", "0.880"], ["Transformer", "0.941", "0.936"]], "continuation": false, "borderless": true}
+      ]
+    },
+    {
+      "page": 2,
+      "width": 612.0,
+      "height": 792.0,
+      "column_cuts": [306.0],
+      "page_decor": [],
+      "blocks": [
+        {"id": "p2-b1", "page": 2, "type": "reference", "bbox": [72, 90, 262, 110], "text": "[1] Smith, J. Deep learning for science. Nature, 2020.", "span_full_width": false, "column": 0}
+      ],
+      "tables": [
+        {"id": "p2-t1", "page": 2, "bbox": [72, 560, 540, 640], "rows": [["Transformer", "0.941", "0.936"]], "continuation": true, "continuation_of": "p1-t1", "borderless": true}
+      ]
+    }
+  ],
+  "sections": [
+    {"level": 1, "number": null, "title": "Abstract", "page": 1, "block_id": "p1-b3"},
+    {"level": 1, "number": "1", "title": "1 Introduction", "page": 1, "block_id": "p1-b5"}
+  ],
+  "formulas": [
+    {"page": 1, "block_id": "p1-b8", "text": "Attention(Q,K,V) = softmax(QKᵀ/√dₖ)V  (1)", "bbox": [200, 480, 420, 500]}
+  ],
+  "tables": [
+    {"id": "p1-t1", "page": 1, "bbox": [72, 560, 540, 640], "rows": [["Method", "Accuracy", "F1"], ["CNN", "0.912", "0.905"], ["RNN", "0.887", "0.880"], ["Transformer", "0.941", "0.936"]], "continuation": false, "borderless": true},
+    {"id": "p2-t1", "page": 2, "bbox": [72, 560, 540, 640], "rows": [["Transformer", "0.941", "0.936"]], "continuation": true, "continuation_of": "p1-t1", "borderless": true}
+  ],
+  "warnings": []
+}
