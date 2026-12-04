@@ -9,7 +9,7 @@
 ## 目录
 
 ```
-BoEr/
+skill-09/
 ├── SKILL.md                       Skill 本体（触发条件、流程、异常处理、预算）
 ├── README.md                      本文件
 ├── GITHUB_URL.txt                 公开仓库链接（供赛事生态项使用）
