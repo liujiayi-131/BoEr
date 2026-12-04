@@ -6,14 +6,11 @@
 
 | 目录 | 官网赛题（题面编号） | 题目 | 状态 / 说明 |
 |---|---|---|---|
-| [skill-01](skill-01/) | 阅读01（product-arena-08） | 文献文档解析 | 待补充 |
-| [skill-02](skill-02/) | 写作02（product-arena-02） | 学术语言润色 | 待补充 |
-| [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | ✅ 已提交 |
-
+| [skill-01](skill-01/) | 阅读01（product-arena-08） | 文献文档解析 | ✅ 已提交 |
 | [skill-02](skill-02/) | 写作02（product-arena-02） | 学术语言润色 | ✅ 已提交 |
-| [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | 待补充 |
+| [skill-03](skill-03/) | 阅读03（product-arena-01） | 文献翻译 | ✅ 已提交 |
 | [skill-04](skill-04/) | 写作04（product-arena-03） | 参考文献与引用管理 | ✅ 已提交 |
-| [skill-08](skill-08/) | 写作08（product-arena-04） | 引言与相关工作写作 | 待补充 |
+| [skill-08](skill-08/) | 写作08（product-arena-04） | 引言与相关工作写作 | ✅ 已提交 |
 | [skill-09](skill-09/) | 写作09（product-arena-05） | 方法与实验章节写作 | ✅ 已提交 |
 | [skill-10](skill-10/) | 阅读10（product-arena-06） | 文献总结与结构化笔记 | ✅ 已提交 |
 | [skill-13](skill-13/) | 写作13（product-arena-07） | LaTeX 写作与编译 | ✅ 已提交 |
